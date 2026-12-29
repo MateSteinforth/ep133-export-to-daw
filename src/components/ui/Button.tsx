@@ -1,7 +1,7 @@
 import clsx from 'clsx';
 import { JSX } from 'preact';
 import { twMerge } from 'tailwind-merge';
-import { Link } from 'wouter';
+import { Link } from 'wouter-preact';
 
 interface ButtonProps extends JSX.HTMLAttributes<HTMLButtonElement> {
   children: any;

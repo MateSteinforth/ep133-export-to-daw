@@ -2,7 +2,7 @@ import { useAtomValue } from 'jotai';
 import { useEffect, useState } from 'preact/hooks';
 import { deviceSkuAtom } from '~/atoms/deviceSku';
 import Button from '~/components/ui/Button';
-import { SKU_EP40 } from '~/lib/constants';
+import { BASE_URL, SKU_EP40 } from '~/lib/constants';
 import Dialog from '../../components/ui/Dialog';
 
 function FeedbackDialog() {
@@ -23,7 +23,7 @@ function FeedbackDialog() {
   return (
     <Dialog isOpen={open} onClose={handleClose}>
       <div className="flex flex-col gap-4 min-w-150">
-        <img src="/riddim.png" alt="Riddim Logo" className="w-20" />
+        <img src={`${BASE_URL}riddim.png`} alt="Riddim Logo" className="w-20" />
         <p>Hey, looks like you are using EP-40 Riddim!</p>
         <p>
           Unfortunately not all features are supported at the moment. Since I don't own the real

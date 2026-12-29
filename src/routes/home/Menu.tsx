@@ -1,6 +1,7 @@
 import { useAtom } from 'jotai';
-import { Link } from 'wouter';
+import { Link } from 'wouter-preact';
 import { feedbackDialogAtom } from '~/atoms/feedbackDialog';
+import { HAS_FEEDBACK } from '~/lib/constants';
 import Donate from './Donate';
 
 const menuItemClassName =
@@ -15,10 +16,18 @@ function Menu() {
         FAQ
       </Link>
       |
-      <button type="button" className={menuItemClassName} onClick={() => openFeedbackDialog(true)}>
-        Feedback
-      </button>
-      |
+      {HAS_FEEDBACK && (
+        <>
+          <button
+            type="button"
+            className={menuItemClassName}
+            onClick={() => openFeedbackDialog(true)}
+          >
+            Feedback
+          </button>
+          |
+        </>
+      )}
       <Donate className={menuItemClassName} />|
       <a
         className={menuItemClassName}

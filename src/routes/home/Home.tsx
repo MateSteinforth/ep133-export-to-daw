@@ -8,6 +8,7 @@ import { APP_STATES, useAppState } from '~/hooks/useAppState';
 import useDevice from '~/hooks/useDevice';
 import useDroppedFile from '~/hooks/useDroppedFile';
 import { usePageMeta } from '~/hooks/usePageMeta';
+import { BASE_URL, SOURCE_URL } from '~/lib/constants';
 import AppStateDisplay from './AppStateDisplay';
 import FacePlateHeader from './FacePlateHeader';
 import FeedbackDialog from './FeedbackDialog';
@@ -55,7 +56,7 @@ function Home() {
                   </span>
                 </div>
                 <img
-                  src="/eptoolkit/eptoolkit-logo.png"
+                  src={`${BASE_URL}eptoolkit/eptoolkit-logo.png`}
                   alt="EP Toolkit"
                   className="size-10 shrink-0 ml-auto"
                 />
@@ -107,6 +108,19 @@ function Home() {
         <div className="bg-face px-3 py-2 border border-black text-xs text-black/70 shadow-[1px_1px_0px_1px_#00000099] flex flex-wrap gap-2 items-center justify-between">
           <span>
             This project is not affiliated with or officially authorized by Teenage Engineering
+            {SOURCE_URL && (
+              <>
+                . Modified in December 2026 to add real group audio.{' '}
+                <a href={SOURCE_URL} className="underline">
+                  Source code
+                </a>{' '}
+                (
+                <a href={`${BASE_URL}LICENSE.txt`} className="underline">
+                  AGPL-3.0
+                </a>
+                , no warranty)
+              </>
+            )}
           </span>
           <a
             href="https://randomware-audio.cc/"
@@ -114,7 +128,7 @@ function Home() {
             rel="noopener noreferrer"
             className="flex shrink-0 items-center gap-2 text-black text-sm"
           >
-            <img src="/ra-logo.svg" alt="" className="size-5" />
+            <img src={`${BASE_URL}ra-logo.svg`} alt="" className="size-5" />
             Randomware Audio
           </a>
         </div>

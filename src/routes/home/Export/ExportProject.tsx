@@ -2,11 +2,10 @@ import { useState } from 'preact/hooks';
 import IconArrowDialog from '~/components/icons/arrow-dialog.svg?react';
 import Button from '~/components/ui/Button';
 import { APP_STATES, useAppState } from '~/hooks/useAppState';
-import EPToolkitDialog, { shouldShowEPToolkitDialog } from '../EPToolkitDialog';
 import ExportProjectDialog from './ExportProjectDialog';
 
 function ExportProject() {
-  const [dialog, setDialog] = useState<'closed' | 'toolkit' | 'export'>('closed');
+  const [isOpen, setIsOpen] = useState(false);
   const appState = useAppState();
 
   return (
@@ -14,7 +13,7 @@ function ExportProject() {
       <div className="flex gap-2 ">
         <Button
           variant="secondary"
-          onClick={() => setDialog(shouldShowEPToolkitDialog() ? 'toolkit' : 'export')}
+          onClick={() => setIsOpen(true)}
           disabled={!appState.includes(APP_STATES.CAN_EXPORT_PROJECT)}
           size="sm"
         >
@@ -25,13 +24,7 @@ function ExportProject() {
         </Button>
       </div>
 
-      {dialog === 'toolkit' && <EPToolkitDialog onClose={() => setDialog('export')} />}
-      {dialog === 'export' && (
-        <ExportProjectDialog
-          open={true}
-          onOpenChange={(open) => setDialog(open ? 'export' : 'closed')}
-        />
-      )}
+      {isOpen && <ExportProjectDialog open={true} onOpenChange={setIsOpen} />}
     </>
   );
 }

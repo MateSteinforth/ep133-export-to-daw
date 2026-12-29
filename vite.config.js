@@ -10,7 +10,10 @@ import { pageStructuredData, serializeStructuredData } from './src/lib/pageStruc
 
 const cloudflareConfigFiles = ['**/_redirects', '**/_headers', '**/_routes.json'];
 
+const base = process.env.BASE_PATH || '/';
+
 export default defineConfig({
+  base,
   plugins: [
     {
       name: 'page-structured-data',
@@ -23,6 +26,19 @@ export default defineConfig({
             injectTo: 'head',
           },
         ];
+      },
+    },
+    {
+      name: 'strip-analytics-without-id',
+      transformIndexHtml: {
+        order: 'pre',
+        handler: (html, { server }) =>
+          server || process.env.VITE_GA_ID || base === '/'
+            ? html
+            : html.replace(
+                /<script async src="https:\/\/www\.googletagmanager[\s\S]*?<\/script>\s*<script>[\s\S]*?<\/script>/,
+                '',
+              ),
       },
     },
     tailwindcss(),
@@ -47,37 +63,37 @@ export default defineConfig({
         short_name: 'ep133-to-daw',
         description: 'Export your projects to Ableton Live, DAWproject, REAPER, MIDI or XM',
         theme_color: '#dbdddb',
-        scope: '/',
-        start_url: '/',
+        scope: base,
+        start_url: base,
         display: 'standalone',
         icons: [
           {
-            src: '/android-icon-36x36.png',
+            src: 'android-icon-36x36.png',
             sizes: '36x36',
             type: 'image/png',
           },
           {
-            src: '/android-icon-48x48.png',
+            src: 'android-icon-48x48.png',
             sizes: '48x48',
             type: 'image/png',
           },
           {
-            src: '/android-icon-72x72.png',
+            src: 'android-icon-72x72.png',
             sizes: '72x72',
             type: 'image/png',
           },
           {
-            src: '/android-icon-96x96.png',
+            src: 'android-icon-96x96.png',
             sizes: '96x96',
             type: 'image/png',
           },
           {
-            src: '/android-icon-144x144.png',
+            src: 'android-icon-144x144.png',
             sizes: '144x144',
             type: 'image/png',
           },
           {
-            src: '/android-icon-192x192.png',
+            src: 'android-icon-192x192.png',
             sizes: '192x192',
             type: 'image/png',
           },

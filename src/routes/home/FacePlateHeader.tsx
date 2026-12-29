@@ -1,6 +1,7 @@
 import { useAtomValue } from 'jotai';
 import { droppedBackupFileAtom } from '~/atoms/droppedProjectFile';
 import useTheme from '~/hooks/useTheme';
+import { BASE_URL } from '~/lib/constants';
 import useDevice from '../../hooks/useDevice';
 
 function FacePlateHeader() {
@@ -10,7 +11,11 @@ function FacePlateHeader() {
 
   return (
     <div className="flex min-w-0 gap-2 bg-face px-3 py-2 border border-black shadow-my">
-      <img src={`/${theme.id}-on.png`} className="h-[100px] w-auto shrink-0" alt={theme.id} />
+      <img
+        src={`${BASE_URL}${theme.id}-on.png`}
+        className="h-[100px] w-auto shrink-0"
+        alt={theme.id}
+      />
       <div className="flex min-w-0 flex-col gap-2 relative">
         <h1 className="text-[30px] font-medium leading-6 max-sm:text-[clamp(1.125rem,4vw,1.875rem)] max-sm:leading-[1.2]">
           {theme.name}: <i>Export To DAW</i>
